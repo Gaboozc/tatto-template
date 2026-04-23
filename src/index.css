@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Variables CSS — tema estudio de tatuajes Dark Ink
+   ============================================================ */
+:root {
+  --color-blood:  #c0392b;   /* CAMBIAR: rojo sangre — acento */
+  --color-void:   #0a0a0a;   /* CAMBIAR: negro absoluto — fondo */
+  --color-ash:    #1a1a1a;   /* CAMBIAR: negro ceniza — cards */
+  --color-silver: #a0a0a0;   /* texto secundario */
+  --color-smoke:  #f0f0f0;   /* texto principal */
+  --color-border: rgba(160,160,160,0.1);
+}
+
+/* Base: fondo negro absoluto, fuente condensada */
+body {
+  font-family: 'Barlow Condensed', sans-serif;
+  background-color: var(--color-void);
+  color: var(--color-smoke);
+  overflow-x: hidden;
+}
+
+/* Textura de ruido sutil — da sensación de impresión/tinta */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+
+/* Scrollbar oscura con rojo sangre */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #c0392b; }
+::selection { background: rgba(192,57,43,0.35); color: #f0f0f0; }
+
+/* ============================================================
+   Utilidades de estudio de tatuajes
+   ============================================================ */
+
+/* Imagen BW con transición a color en hover */
+.img-bw {
+  filter: grayscale(100%) contrast(1.1);
+  transition: filter 0.5s ease;
+}
+.img-bw:hover { filter: grayscale(0%) contrast(1); }
+
+/* Badge de estilo de tatuaje */
+.style-badge {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: 1px solid rgba(192,57,43,0.4);
+  color: #c0392b;
+  padding: 2px 10px;
+}
+
+/* Línea de separación roja */
+.blood-line {
+  height: 2px;
+  background: linear-gradient(90deg, #c0392b, transparent);
+}
+
+/* Sección con fondo ceniza */
+.section-ash { background: #111111; }
+
+/* Número decorativo oversized */
+.num-deco {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(6rem, 15vw, 12rem);
+  line-height: 0.85;
+  color: rgba(192,57,43,0.05);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Cursor crosshair en portafolio */
+.cursor-ink { cursor: crosshair; }
+
+/* Efecto de neón rojo sutil para elementos destacados */
+.glow-blood {
+  box-shadow: 0 0 20px rgba(192,57,43,0.3), 0 0 60px rgba(192,57,43,0.1);
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none">
+  <rect width="44" height="44" rx="4" fill="#0a0a0a"/>
+  <!-- Aguja diagonal -->
+  <line x1="10" y1="34" x2="32" y2="10" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
+  <!-- Punta de la aguja -->
+  <circle cx="32" cy="10" r="3" fill="#c0392b"/>
+  <!-- Gota de tinta -->
+  <ellipse cx="11" cy="33" rx="4" ry="3" fill="#c0392b" opacity="0.7" transform="rotate(-45 11 33)"/>
+  <!-- Cruz decorativa de fondo -->
+  <line x1="22" y1="6" x2="22" y2="38" stroke="rgba(192,57,43,0.1)" stroke-width="1"/>
+  <line x1="6" y1="22" x2="38" y2="22" stroke="rgba(192,57,43,0.1)" stroke-width="1"/>
+</svg>
